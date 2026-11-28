@@ -1,0 +1,181 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-ivory-50: #fdfbf7;
+  --color-ivory-100: #faf6f0;
+  --color-ivory-200: #f4ece1;
+  --color-ivory-300: #ebddc9;
+
+  --color-gold-100: #f9f1d8;
+  --color-gold-200: #eed99e;
+  --color-gold-300: #dfbd69;
+  --color-gold-400: #d4af37;
+  --color-gold-500: #c5a059;
+  --color-gold-600: #a68238;
+  --color-gold-700: #7e6123;
+
+  --font-cinzel: 'Cinzel', ui-serif, Georgia, serif;
+  --font-script: 'Alex Brush', 'Segoe Script', cursive;
+  --font-cormorant: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans: 'Montserrat', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-gold-glow: 0 4px 25px -2px rgb(212 175 55 / 0.25);
+  --shadow-card-soft: 0 10px 30px -5px rgb(166 130 56 / 0.08), 0 4px 12px -2px rgb(0 0 0 / 0.03);
+}
+
+@layer base {
+  app-root {
+    display: block;
+    width: 100%;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: #f5efeb;
+    background-image:
+      radial-gradient(at 0% 0%, rgb(223 189 105 / 0.15) 0px, transparent 50%),
+      radial-gradient(at 100% 100%, rgb(212 175 55 / 0.12) 0px, transparent 50%),
+      radial-gradient(at 50% 50%, rgb(250 246 240 / 0.9) 0px, transparent 100%);
+    background-attachment: fixed;
+    color: #3d352e;
+    font-family: var(--font-cormorant);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+  }
+}
+
+@layer components {
+  /* Efecto de texto dorado metálico */
+  .text-gold-gradient {
+    background: linear-gradient(
+      135deg,
+      #7e6123 0%,
+      #d4af37 35%,
+      #fbf2d5 50%,
+      #c5a059 70%,
+      #8c6a28 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+
+  /* Marco de arco doble dorado */
+  .arch-frame {
+    position: relative;
+    border: 1.5px solid rgb(212 175 55 / 0.65);
+    border-radius: clamp(140px, 46vw, 260px) clamp(140px, 46vw, 260px) 24px 24px;
+  }
+
+  .arch-frame::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 0.8px solid rgb(197 160 89 / 0.4);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+
+  /* Cinta dorada del cierre */
+  .banner-ribbon {
+    position: relative;
+    background: linear-gradient(135deg, #f4e8cd 0%, #faf1dd 45%, #e3c98e 100%);
+    box-shadow: 0 4px 15px rgb(197 160 89 / 0.25);
+  }
+
+  .banner-ribbon::before,
+  .banner-ribbon::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: #d4af37;
+    transform: translateY(-50%) scale(0.4);
+    opacity: 0.7;
+  }
+
+  .banner-ribbon::before {
+    left: 10px;
+  }
+
+  .banner-ribbon::after {
+    right: 10px;
+  }
+
+  /* Lavado de acuarela dorada tras el título caligráfico */
+  .brush-bg {
+    background: radial-gradient(
+      ellipse at center,
+      rgb(235 218 177 / 0.7) 0%,
+      rgb(247 241 229 / 0.3) 65%,
+      transparent 75%
+    );
+  }
+
+  .music-active {
+    animation: subtle-pulse 2.2s infinite ease-in-out;
+  }
+}
+
+@keyframes subtle-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgb(212 175 55 / 0.4);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px rgb(212 175 55 / 0);
+  }
+}
+
+@keyframes float-bubble {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-22px) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.bubble {
+  animation: float-bubble 2.5s infinite ease-out;
+}
+
+.modal-card {
+  animation: fade-up 0.28s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
